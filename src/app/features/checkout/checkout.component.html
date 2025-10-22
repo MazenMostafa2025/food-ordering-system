@@ -1,0 +1,89 @@
+<div style="padding: 40px 20px; max-width: 1000px; margin: 0 auto;">
+  <h1 style="font-size: 36px; margin-bottom: 30px;">Checkout</h1>
+
+  <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px;">
+    <!-- Checkout Form -->
+    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      <h2 style="margin: 0 0 25px 0; font-size: 24px;">Delivery Information</h2>
+      
+      <form (ngSubmit)="placeOrder()">
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: bold;">Delivery Address *</label>
+          <textarea 
+            [(ngModel)]="deliveryAddress" 
+            name="address"
+            required
+            placeholder="Enter your full delivery address"
+            style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; min-height: 80px; font-family: inherit;">
+          </textarea>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: bold;">Contact Number *</label>
+          <input 
+            type="tel" 
+            [(ngModel)]="contactNumber" 
+            name="phone"
+            required
+            placeholder="+1234567890"
+            style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px;">
+        </div>
+
+        <div style="margin-bottom: 25px;">
+          <label style="display: block; margin-bottom: 8px; font-weight: bold;">Special Instructions (Optional)</label>
+          <textarea 
+            [(ngModel)]="notes" 
+            name="notes"
+            placeholder="Add any special requests or notes..."
+            style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; min-height: 60px; font-family: inherit;">
+          </textarea>
+        </div>
+
+        <button 
+          type="submit"
+          style="width: 100%; background: #27ae60; color: white; border: none; padding: 15px; font-size: 18px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+          Place Order 🎉
+        </button>
+      </form>
+    </div>
+
+    <!-- Order Summary -->
+    <div>
+      <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; margin-bottom: 20px;">
+        <h2 style="margin: 0 0 20px 0; font-size: 24px;">Order Summary</h2>
+        
+        <div style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
+          @for (item of cartItems(); track item.foodItem.id) {
+            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd;">
+              <div>
+                <div style="font-weight: bold;">{{ item.foodItem.name }}</div>
+                <div style="color: #666; font-size: 14px;">Qty: {{ item.quantity }}</div>
+              </div>
+              <div style="font-weight: bold;">${{ (item.foodItem.price * item.quantity).toFixed(2) }}</div>
+            </div>
+          }
+        </div>
+        
+        <div style="border-top: 2px solid #ddd; padding-top: 15px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Subtotal</span>
+            <span>${{ totalAmount().toFixed(2) }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+            <span>Delivery Fee</span>
+            <span>$2.99</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; color: #27ae60;">
+            <span>Total</span>
+            <span>${{ (totalAmount() + 2.99).toFixed(2) }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; border-left: 4px solid #27ae60;">
+        <div style="font-weight: bold; margin-bottom: 5px;">✓ Secure Checkout</div>
+        <div style="font-size: 14px; color: #666;">Your information is safe with us</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 20px;">
+  @for (category of categories; track category.id) {
+    <button 
+      (click)="selectCategory(category.name)"
+      [style.background]="selectedCategory === category.name ? '#667eea' : 'white'"
+      [style.color]="selectedCategory === category.name ? 'white' : '#333'"
+      style="border: 2px solid #667eea; padding: 10px 20px; border-radius: 25px; cursor: pointer; font-size: 16px; transition: all 0.2s;">
+      {{ category.icon }} {{ category.name }}
+    </button>
+  }
+</div>

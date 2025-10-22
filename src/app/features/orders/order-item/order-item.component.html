@@ -1,0 +1,69 @@
+<div style="background: white; border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+  <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 2px solid #f0f0f0;">
+    <div>
+      <h3 style="margin: 0 0 8px 0; font-size: 20px;">Order #{{ order.id }}</h3>
+      <p style="margin: 0; color: #666; font-size: 14px;">{{ order.orderDate | date:'medium' }}</p>
+    </div>
+    <div>
+      <span [style.background]="
+        order.status === 'PENDING' ? '#f39c12' :
+        order.status === 'CONFIRMED' ? '#3498db' :
+        order.status === 'PREPARING' ? '#9b59b6' :
+        order.status === 'READY' ? '#1abc9c' :
+        order.status === 'DELIVERED' ? '#27ae60' :
+        '#e74c3c'
+      " style="color: white; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: bold;">
+        {{ order.status }}
+      </span>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <h4 style="margin: 0 0 15px 0; font-size: 16px; color: #666;">Order Items:</h4>
+    @for (item of order.items; track item.foodItem.id) {
+      <div style="display: flex; justify-content: space-between; margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 6px;">
+        <div>
+          <span style="font-weight: bold;">{{ item.foodItem.name }}</span>
+          <span style="color: #666; margin-left: 10px;">x{{ item.quantity }}</span>
+        </div>
+        <span style="font-weight: bold;">${{ (item.foodItem.price * item.quantity).toFixed(2) }}</span>
+      </div>
+    }
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+    <div>
+      <div style="font-weight: bold; margin-bottom: 5px; color: #666;">Delivery Address:</div>
+      <div>{{ order.deliveryAddress }}</div>
+    </div>
+    <div>
+      <div style="font-weight: bold; margin-bottom: 5px; color: #666;">Contact Number:</div>
+      <div>{{ order.contactNumber }}</div>
+    </div>
+  </div>
+
+  @if (order.estimatedDeliveryTime) {
+    <div style="background: #e3f2fd; padding: 12px; border-radius: 6px; margin-bottom: 15px;">
+      <span style="font-weight: bold; color: #1976d2;">⏱️ Estimated Delivery:</span>
+      <span style="margin-left: 10px;">{{ order.estimatedDeliveryTime | date:'short' }}</span>
+    </div>
+  }
+
+  @if (order.notes) {
+    <div style="margin-bottom: 15px;">
+      <div style="font-weight: bold; margin-bottom: 5px; color: #666;">Special Instructions:</div>
+      <div style="color: #888; font-style: italic;">{{ order.notes }}</div>
+    </div>
+  }
+
+  <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 2px solid #f0f0f0;">
+    <div style="font-size: 24px; font-weight: bold; color: #27ae60;">
+      Total: ${{ order.totalAmount.toFixed(2) }}
+    </div>
+    @if (order.status === 'PENDING' || order.status === 'CONFIRMED') {
+      <button (click)="cancelOrder(order.id)" style="background: #e74c3c; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+        Cancel Order
+      </button>
+    }
+  </div>
+</div>

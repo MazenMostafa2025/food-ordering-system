@@ -1,0 +1,58 @@
+<div style="padding: 40px 20px; max-width: 1000px; margin: 0 auto; min-height: 60vh;">
+  <h1 style="font-size: 36px; margin-bottom: 30px;">Shopping Cart</h1>
+
+  @if (cartService.items().length === 0) {
+    <div style="text-align: center; padding: 80px 20px;">
+      <div style="font-size: 80px; margin-bottom: 20px;">🛒</div>
+      <h2 style="font-size: 28px; margin-bottom: 15px; color: #666;">Your cart is empty</h2>
+      <p style="font-size: 18px; color: #888; margin-bottom: 30px;">Add some delicious food to get started!</p>
+      <button 
+        (click)="continueShopping()"
+        style="background: #667eea; color: white; border: none; padding: 12px 30px; font-size: 16px; border-radius: 6px; cursor: pointer;">
+        Browse Menu
+      </button>
+    </div>
+  } @else {
+    <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px;">
+      <!-- Cart Items -->
+      <div>
+        @for (item of cartService.items(); track item.foodItem.id) {
+          <app-cart-item [cartItem]="item"></app-cart-item>
+        }
+      </div>
+
+      <!-- Order Summary -->
+      <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; height: fit-content; position: sticky; top: 20px;">
+        <h2 style="margin: 0 0 20px 0; font-size: 24px;">Order Summary</h2>
+        
+        <div style="border-bottom: 1px solid #ddd; padding-bottom: 15px; margin-bottom: 15px;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Items ({{ cartService.itemCount() }})</span>
+            <span>${{ cartService.totalAmount().toFixed(2) }}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+            <span>Delivery Fee</span>
+            <span>$2.99</span>
+          </div>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; margin-bottom: 25px;">
+          <span>Total</span>
+          <span style="color: #27ae60;">${{ (cartService.totalAmount() + 2.99).toFixed(2) }}</span>
+        </div>
+        
+        <button 
+          (click)="proceedToCheckout()"
+          style="width: 100%; background: #27ae60; color: white; border: none; padding: 15px; font-size: 18px; border-radius: 6px; cursor: pointer; font-weight: bold; margin-bottom: 10px;">
+          Proceed to Checkout
+        </button>
+        
+        <button 
+          (click)="continueShopping()"
+          style="width: 100%; background: white; color: #667eea; border: 2px solid #667eea; padding: 12px; font-size: 16px; border-radius: 6px; cursor: pointer;">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  }
+</div>

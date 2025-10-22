@@ -1,0 +1,79 @@
+<div style="min-height: 80vh;">
+  <!-- Hero Section -->
+  <section style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 20px; text-align: center;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h1 style="font-size: 48px; margin: 0 0 20px 0;">Delicious Food, Delivered Fast</h1>
+      <p style="font-size: 20px; margin: 0 0 30px 0; opacity: 0.9;">Order from your favorite restaurants and enjoy quality meals at home</p>
+      <button (click)="navigateToMenu()" style="background: white; color: #667eea; border: none; padding: 15px 40px; font-size: 18px; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        Order Now 🍽️
+      </button>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section style="padding: 60px 20px; background: #f8f9fa;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="text-align: center; font-size: 36px; margin-bottom: 40px;">Browse by Category</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px;">
+        @for (category of categories(); track category.id) {
+          <div style="background: white; padding: 30px; text-align: center; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s;" 
+               (click)="navigateToMenu(category.name)">
+            <div style="font-size: 48px; margin-bottom: 10px;">{{ category.icon }}</div>
+            <h3 style="margin: 0; font-size: 18px;">{{ category.name }}</h3>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Items -->
+  <section style="padding: 60px 20px;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="text-align: center; font-size: 36px; margin-bottom: 40px;">Featured Dishes</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+        @for (item of featuredItems().slice(0, 4); track item.id) {
+          <div style="background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.2s;">
+            <img [src]="item.imageUrl" [alt]="item.name" style="width: 100%; height: 200px; object-fit: cover;">
+            <div style="padding: 20px;">
+              <h3 style="margin: 0 0 10px 0; font-size: 20px;">{{ item.name }}</h3>
+              <p style="margin: 0 0 15px 0; color: #666; font-size: 14px;">{{ item.description }}</p>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 24px; font-weight: bold; color: #27ae60;">${{ item.price.toFixed(2) }}</span>
+                <span style="color: #f39c12;">⭐ {{ item.rating }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <a routerLink="/menu" style="background: #667eea; color: white; text-decoration: none; padding: 12px 30px; border-radius: 25px; font-size: 16px; display: inline-block;">
+          View Full Menu →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section style="padding: 60px 20px; background: #f8f9fa;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h2 style="text-align: center; font-size: 36px; margin-bottom: 40px;">Why Choose Us?</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+        <div style="text-align: center; padding: 20px;">
+          <div style="font-size: 60px; margin-bottom: 15px;">🚀</div>
+          <h3 style="margin: 0 0 10px 0; font-size: 22px;">Fast Delivery</h3>
+          <p style="margin: 0; color: #666;">Get your food delivered in 30 minutes or less</p>
+        </div>
+        <div style="text-align: center; padding: 20px;">
+          <div style="font-size: 60px; margin-bottom: 15px;">⭐</div>
+          <h3 style="margin: 0 0 10px 0; font-size: 22px;">Quality Food</h3>
+          <p style="margin: 0; color: #666;">Fresh ingredients and top-rated restaurants</p>
+        </div>
+        <div style="text-align: center; padding: 20px;">
+          <div style="font-size: 60px; margin-bottom: 15px;">💳</div>
+          <h3 style="margin: 0 0 10px 0; font-size: 22px;">Easy Payment</h3>
+          <p style="margin: 0; color: #666;">Multiple payment options available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
