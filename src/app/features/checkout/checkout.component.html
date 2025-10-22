@@ -1,47 +1,47 @@
-<div style="padding: 40px 20px; max-width: 1000px; margin: 0 auto;">
-  <h1 style="font-size: 36px; margin-bottom: 30px;">Checkout</h1>
+<div class="p-10 px-5 max-w-5xl mx-auto">
+  <h1 class="text-4xl mb-8">Checkout</h1>
 
-  <div style="display: grid; grid-template-columns: 1fr 350px; gap: 30px;">
+  <div class="grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-8">
     <!-- Checkout Form -->
-    <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-      <h2 style="margin: 0 0 25px 0; font-size: 24px;">Delivery Information</h2>
+    <div class="bg-white p-8 rounded-xl shadow-lg">
+      <h2 class="m-0 mb-6 text-2xl">Delivery Information</h2>
       
       <form (ngSubmit)="placeOrder()">
-        <div style="margin-bottom: 20px;">
-          <label style="display: block; margin-bottom: 8px; font-weight: bold;">Delivery Address *</label>
+        <div class="mb-5">
+          <label class="block mb-2 font-bold">Delivery Address *</label>
           <textarea 
             [(ngModel)]="deliveryAddress" 
             name="address"
             required
             placeholder="Enter your full delivery address"
-            style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; min-height: 80px; font-family: inherit;">
+            class="w-full p-3 border-2 border-gray-300 rounded text-base min-h-[80px] font-inherit focus:outline-none focus:border-indigo-400">
           </textarea>
         </div>
 
-        <div style="margin-bottom: 20px;">
-          <label style="display: block; margin-bottom: 8px; font-weight: bold;">Contact Number *</label>
+        <div class="mb-5">
+          <label class="block mb-2 font-bold">Contact Number *</label>
           <input 
             type="tel" 
             [(ngModel)]="contactNumber" 
             name="phone"
             required
             placeholder="+1234567890"
-            style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px;">
+            class="w-full p-3 border-2 border-gray-300 rounded text-base focus:outline-none focus:border-indigo-400">
         </div>
 
-        <div style="margin-bottom: 25px;">
-          <label style="display: block; margin-bottom: 8px; font-weight: bold;">Special Instructions (Optional)</label>
+        <div class="mb-6">
+          <label class="block mb-2 font-bold">Special Instructions (Optional)</label>
           <textarea 
             [(ngModel)]="notes" 
             name="notes"
             placeholder="Add any special requests or notes..."
-            style="width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 6px; font-size: 16px; min-height: 60px; font-family: inherit;">
+            class="w-full p-3 border-2 border-gray-300 rounded text-base min-h-[60px] font-inherit focus:outline-none focus:border-indigo-400">
           </textarea>
         </div>
 
         <button 
           type="submit"
-          style="width: 100%; background: #27ae60; color: white; border: none; padding: 15px; font-size: 18px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+          class="w-full bg-emerald-600 text-white border-0 p-4 text-lg rounded cursor-pointer font-bold hover:bg-emerald-700">
           Place Order 🎉
         </button>
       </form>
@@ -49,40 +49,40 @@
 
     <!-- Order Summary -->
     <div>
-      <div style="background: #f8f9fa; padding: 25px; border-radius: 12px; margin-bottom: 20px;">
-        <h2 style="margin: 0 0 20px 0; font-size: 24px;">Order Summary</h2>
+      <div class="bg-gray-50 p-6 rounded-xl mb-5">
+        <h2 class="m-0 mb-5 text-2xl">Order Summary</h2>
         
-        <div style="max-height: 300px; overflow-y: auto; margin-bottom: 20px;">
+        <div class="max-h-[300px] overflow-y-auto mb-5">
           @for (item of cartItems(); track item.foodItem.id) {
-            <div style="display: flex; justify-content: space-between; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #ddd;">
+            <div class="flex justify-between mb-4 pb-4 border-b border-gray-300">
               <div>
-                <div style="font-weight: bold;">{{ item.foodItem.name }}</div>
-                <div style="color: #666; font-size: 14px;">Qty: {{ item.quantity }}</div>
+                <div class="font-bold">{{ item.foodItem.name }}</div>
+                <div class="text-gray-600 text-sm">Qty: {{ item.quantity }}</div>
               </div>
-              <div style="font-weight: bold;">${{ (item.foodItem.price * item.quantity).toFixed(2) }}</div>
+              <div class="font-bold">${{ (item.foodItem.price * item.quantity).toFixed(2) }}</div>
             </div>
           }
         </div>
         
-        <div style="border-top: 2px solid #ddd; padding-top: 15px;">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+        <div class="border-t-2 border-gray-300 pt-4">
+          <div class="flex justify-between mb-2.5">
             <span>Subtotal</span>
             <span>${{ totalAmount().toFixed(2) }}</span>
           </div>
-          <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+          <div class="flex justify-between mb-4">
             <span>Delivery Fee</span>
             <span>$2.99</span>
           </div>
-          <div style="display: flex; justify-content: space-between; font-size: 20px; font-weight: bold; color: #27ae60;">
+          <div class="flex justify-between text-xl font-bold text-emerald-600">
             <span>Total</span>
             <span>${{ (totalAmount() + 2.99).toFixed(2) }}</span>
           </div>
         </div>
       </div>
 
-      <div style="background: #e8f5e9; padding: 20px; border-radius: 8px; border-left: 4px solid #27ae60;">
-        <div style="font-weight: bold; margin-bottom: 5px;">✓ Secure Checkout</div>
-        <div style="font-size: 14px; color: #666;">Your information is safe with us</div>
+      <div class="bg-green-50 p-5 rounded-lg border-l-4 border-emerald-600">
+        <div class="font-bold mb-1">✓ Secure Checkout</div>
+        <div class="text-sm text-gray-600">Your information is safe with us</div>
       </div>
     </div>
   </div>

@@ -1,50 +1,50 @@
-<div style="min-height: 80vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px;">
-  <div style="background: white; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); width: 100%; max-width: 450px; padding: 40px;">
-    <div style="text-align: center; margin-bottom: 30px;">
-      <h1 style="margin: 0 0 10px 0; font-size: 32px; color: #333;">Welcome Back! 👋</h1>
-      <p style="margin: 0; color: #666; font-size: 16px;">Login to continue ordering delicious food</p>
+<div class="min-h-[80vh] flex items-center justify-center bg-gradient-to-br from-indigo-400 to-violet-600 p-5">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-[450px] p-10">
+    <div class="text-center mb-8">
+      <h1 class="m-0 text-3xl text-gray-800">Welcome Back! 👋</h1>
+      <p class="m-0 text-gray-600 text-base">Login to continue ordering delicious food</p>
     </div>
 
     <form (ngSubmit)="onSubmit()">
-      <div style="margin-bottom: 20px;">
-        <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #333;">Email Address</label>
+      <div class="mb-5">
+        <label class="block mb-2 font-bold text-gray-800">Email Address</label>
         <input 
           type="email" 
           [(ngModel)]="email" 
           name="email"
           required
           placeholder="your@email.com"
-          style="width: 100%; padding: 14px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; transition: border-color 0.2s;">
+          class="w-full p-3.5 border-2 border-gray-200 rounded-lg text-base focus:outline-none focus:border-indigo-400 transition-colors">
       </div>
 
-      <div style="margin-bottom: 25px;">
-        <label style="display: block; margin-bottom: 8px; font-weight: bold; color: #333;">Password</label>
+      <div class="mb-6">
+        <label class="block mb-2 font-bold text-gray-800">Password</label>
         <input 
           type="password" 
           [(ngModel)]="password" 
           name="password"
           required
           placeholder="Enter your password"
-          style="width: 100%; padding: 14px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; transition: border-color 0.2s;">
+          class="w-full p-3.5 border-2 border-gray-200 rounded-lg text-base focus:outline-none focus:border-indigo-400 transition-colors">
       </div>
 
       <button 
         type="submit"
-        style="width: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border: none; padding: 15px; font-size: 18px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-bottom: 20px; transition: transform 0.2s;">
+        class="w-full bg-gradient-to-br from-indigo-500 to-violet-600 text-white border-0 p-4 text-lg rounded-lg cursor-pointer font-bold mb-5 hover:brightness-110 active:scale-[.99] transition">
         Login 🚀
       </button>
 
-      <div style="text-align: center; color: #666;">
+      <div class="text-center text-gray-600">
         Don't have an account? 
-        <a routerLink="/register" style="color: #667eea; text-decoration: none; font-weight: bold; margin-left: 5px;">
+        <a routerLink="/register" class="text-indigo-500 no-underline font-bold ml-1">
           Sign Up
         </a>
       </div>
     </form>
 
-    <div style="margin-top: 30px; padding-top: 25px; border-top: 1px solid #e0e0e0; text-align: center;">
-      <p style="margin: 0 0 15px 0; color: #888; font-size: 14px;">Demo credentials for testing:</p>
-      <div style="background: #f8f9fa; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 13px; color: #555;">
+    <div class="mt-8 pt-6 border-t text-center">
+      <p class="m-0 mb-3 text-sm text-gray-500">Demo credentials for testing:</p>
+      <div class="bg-gray-100 p-3 rounded font-mono text-sm text-gray-600">
         Email: demo&#64;food.com<br>
         Password: demo123
       </div>

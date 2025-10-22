@@ -1,14 +1,14 @@
-<div style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
-  <h1 style="font-size: 36px; margin-bottom: 30px; text-align: center;">Our Menu</h1>
+<div class="p-10 px-5 max-w-6xl mx-auto">
+  <h1 class="text-4xl mb-8 text-center">Our Menu</h1>
 
   <!-- Search Bar -->
-  <div style="margin-bottom: 30px; text-align: center;">
+  <div class="mb-8 text-center">
     <input 
       type="text" 
       placeholder="Search for food..." 
       [ngModel]="searchQuery()"
       (ngModelChange)="onSearchChange($event)"
-      style="width: 100%; max-width: 500px; padding: 12px 20px; font-size: 16px; border: 2px solid #ddd; border-radius: 25px;">
+      class="w-full max-w-lg px-5 py-3 text-base border-2 border-gray-300 rounded-full focus:outline-none focus:border-indigo-400">
   </div>
 
   <!-- Category Filter -->
@@ -19,12 +19,12 @@
   </app-category-filter>
 
   <!-- Food Items Grid -->
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-top: 30px;">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-8">
     @for (item of filteredItems(); track item.id) {
       <app-food-card [foodItem]="item"></app-food-card>
     } @empty {
-      <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
-        <p style="font-size: 20px; color: #666;">No items found. Try a different search or category.</p>
+      <div class="col-span-full text-center py-16 px-5">
+        <p class="text-xl text-gray-600">No items found. Try a different search or category.</p>
       </div>
     }
   </div>

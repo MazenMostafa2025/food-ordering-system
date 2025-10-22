@@ -1,12 +1,12 @@
-<div style="padding: 40px 20px; max-width: 1000px; margin: 0 auto; min-height: 60vh;">
-  <h1 style="font-size: 36px; margin-bottom: 30px;">My Orders</h1>
+<div class="p-10 px-5 max-w-5xl mx-auto min-h-[60vh]">
+  <h1 class="text-4xl mb-8">My Orders</h1>
 
   @if (userOrders().length === 0) {
-    <div style="text-align: center; padding: 80px 20px;">
-      <div style="font-size: 80px; margin-bottom: 20px;">📦</div>
-      <h2 style="font-size: 28px; margin-bottom: 15px; color: #666;">No orders yet</h2>
-      <p style="font-size: 18px; color: #888; margin-bottom: 30px;">Start ordering delicious food!</p>
-      <a routerLink="/menu" style="background: #667eea; color: white; text-decoration: none; padding: 12px 30px; font-size: 16px; border-radius: 6px; display: inline-block;">
+    <div class="text-center py-20 px-5">
+      <div class="text-8xl mb-5">📦</div>
+      <h2 class="text-3xl mb-4 text-gray-600">No orders yet</h2>
+      <p class="text-lg text-gray-500 mb-8">Start ordering delicious food!</p>
+      <a routerLink="/menu" class="bg-indigo-500 text-white no-underline px-8 py-3 text-base rounded inline-block hover:bg-indigo-600">
         Browse Menu
       </a>
     </div>
